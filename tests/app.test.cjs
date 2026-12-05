@@ -67,6 +67,20 @@ test('Arabic and English quote text switch from the same quote record', () => {
   app.state.language = 'ar';
   assert.equal(app.quoteText(), q.ar);
 });
+test('category filter returns only matching quotes and updates selection', () => {
+  const { app, elements } = boot();
+  const filter = elements.get('categoryFilter');
+  filter.value = 'Learning';
+  filter.listeners.change({ target: filter });
+  assert.equal(app.state.categoryFilter, 'Learning');
+  assert.ok(app.state.current);
+  assert.equal(app.state.current.category, 'Learning');
+  assert.ok(app.filteredQuotes().every(q => q.category === 'Learning'));
+  filter.value = 'all';
+  filter.listeners.change({ target: filter });
+  assert.equal(app.state.categoryFilter, 'all');
+  assert.equal(app.filteredQuotes().length, app.QUOTES.length);
+});
 test('favorite toggle adds and then removes the current quote', () => {
   const { app } = boot();
   const id = app.state.current.id;
