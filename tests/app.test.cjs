@@ -13,7 +13,7 @@ function boot(options = {}) {
   let nextTimer = 1;
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
-      id, textContent: '', innerText: '', disabled: false,
+      id, value: 'all', options: id === 'categoryFilter' ? [{ textContent: 'All categories' }] : [], textContent: '', innerText: '', disabled: false,
       classList: { add() {}, remove() {} }, attributes: {}, style: {}, listeners: {},
       setAttribute(k, v) { this.attributes[k] = v; },
       getAttribute(k) { return this.attributes[k]; },
