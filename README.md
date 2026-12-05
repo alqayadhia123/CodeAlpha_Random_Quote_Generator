@@ -20,6 +20,7 @@ The production deployment is connected to the GitHub repository. Pushes to `main
 
 - **Bilingual experience:** English and Arabic interface and quote content, with RTL/LTR document direction.
 - **Randomized selection:** chooses from the local quote catalogue and avoids immediate repetition when alternatives exist.
+- **Category filtering:** filter the local quote catalogue by topic; the New quote action respects the selected category, with an all-categories option.
 - **Clipboard workflow:** uses the Clipboard API in secure contexts, with a legacy copy fallback and visible success/failure feedback.
 - **Sharing:** uses the Web Share API where supported and falls back to copying the quote.
 - **Personal collections:** favorites and recent quote history, persisted locally in the browser.
@@ -77,6 +78,7 @@ The current test suite covers:
 - Bilingual quote records and attribution fields.
 - Initial quote selection and history recording.
 - Avoidance of immediate repeat selections.
+- Category filtering and selection constrained to the active category.
 - English/Arabic text selection.
 - Favorite add/remove behavior.
 - Clipboard API success.
