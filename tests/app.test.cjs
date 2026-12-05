@@ -4,7 +4,10 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const script = html.match(/<script>([\\s\\S]*?)<\\/script>/)[1];
+const scriptStart = html.indexOf('<script>') + '<script>'.length;
+const scriptEnd = html.indexOf('</script>', scriptStart);
+assert.ok(scriptStart >= '<script>'.length && scriptEnd > scriptStart, 'Expected one inline application script');
+const script = html.slice(scriptStart, scriptEnd);
 function boot(options = {}) {
   const elements = new Map(), appended = [], timers = new Map();
   let nextTimer = 1;
