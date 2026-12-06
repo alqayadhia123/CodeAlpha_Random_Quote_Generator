@@ -1,5 +1,7 @@
 # QuoteFlow — Random Quote Generator
 
+🌐 **Live Website:** https://quoteflow-random-quote-generator.vercel.app/
+
 A bilingual, responsive quote application built with semantic HTML5, CSS3 and vanilla JavaScript for **CodeAlpha App Development Internship — Task 2**.
 
 [![CI](https://github.com/alqayadhia123/CodeAlpha_Random_Quote_Generator/actions/workflows/ci.yml/badge.svg)](https://github.com/alqayadhia123/CodeAlpha_Random_Quote_Generator/actions/workflows/ci.yml)
