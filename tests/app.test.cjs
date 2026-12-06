@@ -13,7 +13,7 @@ function boot(options = {}) {
   let nextTimer = 1;
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
-      id, value: 'all', options: id === 'categoryFilter' ? [{ textContent: 'All categories' }] : [], textContent: '', innerText: '', disabled: false,
+      id, value: 'all', hidden: false, innerHTML: '', dataset: {}, options: id === 'categoryFilter' ? [{ textContent: 'All categories' }] : [], textContent: '', innerText: '', disabled: false,
       classList: { add() {}, remove() {} }, attributes: {}, style: {}, listeners: {},
       setAttribute(k, v) { this.attributes[k] = v; },
       getAttribute(k) { return this.attributes[k]; },
@@ -112,4 +112,26 @@ test('copy button reports failure when both clipboard paths fail', async () => {
   await button.listeners.click();
   assert.equal(button.textContent, 'Copy failed');
   assert.equal(button.disabled, false);
+});
+
+test('history button opens a visible list of previously viewed quotes and restores a selection', () => {
+  const { app, elements } = boot();
+  app.chooseQuote();
+  const historyButton = elements.get('historyButton');
+  historyButton.listeners.click();
+  assert.equal(elements.get('historyPanel').hidden, false);
+  const list = elements.get('historyList').innerHTML;
+  assert.match(list, /history-item/);
+  assert.match(list, /data-quote-id=/);
+  const previous = app.state.history[1];
+  elements.get('historyList').listeners.click({ target: { dataset: { quoteId: String(previous) } } });
+  assert.equal(app.state.current.id, previous);
+});
+test('clearing history empties the stored list and the visible history panel', () => {
+  const { app, elements, context } = boot();
+  elements.get('historyButton').listeners.click();
+  elements.get('clearHistoryButton').listeners.click();
+  assert.deepEqual(app.state.history, []);
+  assert.equal(context.localStorage.getItem(app.STORAGE.history), '[]');
+  assert.match(elements.get('historyList').innerHTML, /No viewed quotes/);
 });
